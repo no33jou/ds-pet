@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd agent for ds-pet; the pet starts its IM server itself (config `im.command`), and when
+  either exits launchd restarts the pair. Install:
+    cp ops/com.dspet.agent.plist ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.dspet.agent.plist
+  Replace __REPO__ and __HOME__ first; launchd does not expand ~ or env vars.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.dspet.agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>src/main.ts</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <!-- The pet writes its own daily files (~/.ds-pet/logs/ds-pet-<day>.log, the IM server's lines included); this only catches crashes. -->
+  <key>StandardOutPath</key>
+  <string>__HOME__/.ds-pet/bot.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/.ds-pet/bot.log</string>
+</dict>
+</plist>

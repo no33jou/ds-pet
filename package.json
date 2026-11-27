@@ -1,0 +1,27 @@
+{
+  "name": "ds-pet",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "大肥鱼: a standalone DeepSeek-powered companion and secretary that joins Sunny as a regular account.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "agent": "node src/cli/agent.ts",
+    "tts:setup": "node src/cli/tts-setup.ts",
+    "tasks": "node src/cli/tasks.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "openai": "^7.45.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

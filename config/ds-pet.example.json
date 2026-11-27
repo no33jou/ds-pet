@@ -1,0 +1,225 @@
+{
+  "owner": {
+    "sunnyUserId": "REPLACE_WITH_YOUR_SUNNY_UID",
+    "displayName": "alex"
+  },
+  "im": {
+    "command": [
+      "/path/to/your-im-mcp-server",
+      "serve"
+    ]
+  },
+  "sunny": {
+    "groups": [
+      {
+        "id": "REPLACE_WITH_TEST_GROUP_ID",
+        "name": "大肥鱼测试群",
+        "tone": "工作群"
+      }
+    ],
+    "staleAfterSec": 120
+  },
+  "deepseek": {
+    "baseURL": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "keychainService": "ds-pet-deepseek"
+  },
+  "vision": {
+    "model": "deepseek-flash"
+  },
+  "persona": {
+    "path": "persona/persona.md",
+    "maxChars": 3000
+  },
+  "memory": {
+    "recentMessages": 30,
+    "recallPerScope": 8,
+    "groupHalfLifeDays": 30,
+    "recallMaxChars": 1200
+  },
+  "secretary": {
+    "dryRun": true,
+    "openuiCards": false,
+    "digestAt": "18:30",
+    "weeklyAt": "Fri 17:30",
+    "skill": "skills/sunny-base/SKILL.md",
+    "larkIdentity": "user",
+    "larkUserMap": {},
+    "githubUserMap": {},
+    "submitter": "",
+    "qa": {
+      "default": []
+    },
+    "base": {
+      "token": "bascnExampleBaseToken0000",
+      "bug": {
+        "tableId": "tblExampleBug001",
+        "titleField": "Bug 描述",
+        "statusField": "状态",
+        "priorityField": "优先级",
+        "platformField": "终端",
+        "reporterField": "提交人",
+        "initialStatus": "未解决",
+        "activeStates": [
+          "未解决",
+          "修复中",
+          "验收不通过❌"
+        ],
+        "platforms": {
+          "ios": "iOS",
+          "android": "Android",
+          "mac": "Mac",
+          "web": "Web"
+        },
+        "assigneeField": "指派人",
+        "verifierFields": [
+          "提交人"
+        ],
+        "attachmentField": "截图或视频",
+        "reviewStates": [
+          "待验收"
+        ]
+      },
+      "todo": {
+        "tableId": "tblExampleTodo01",
+        "titleField": "需求名称",
+        "statusField": "状态",
+        "priorityField": "优先级",
+        "platformField": "平台",
+        "detailField": "简短需求描述",
+        "initialStatus": "待讨论",
+        "activeStates": [
+          "待讨论",
+          "待启动",
+          "设计中",
+          "开发中",
+          "设计已完成"
+        ],
+        "platforms": {
+          "ios": "iOS",
+          "android": "Android",
+          "mac": "MacOS",
+          "web": "Web",
+          "backend": "Backend"
+        },
+        "assigneeField": "开发",
+        "verifierFields": [
+          "PM",
+          "设计"
+        ],
+        "attachmentField": "参考图",
+        "fileField": "附件",
+        "reviewStates": [
+          "验收中"
+        ],
+        "parentField": "父记录"
+      }
+    }
+  },
+  "proactive": {
+    "enabled": false,
+    "tickSec": 600,
+    "quietHours": {
+      "from": "22:00",
+      "to": "09:00"
+    },
+    "dailyCap": 3,
+    "cooldownMin": 120,
+    "quietIfActiveMin": 10
+  },
+  "voice": {
+    "replyWithVoice": false,
+    "maxChars": 200
+  },
+  "work": {
+    "enabled": false,
+    "default": "claude",
+    "maxConcurrent": 4,
+    "workspaces": [
+      {
+        "name": "ios",
+        "cwd": "~/Desktop/my-ios-app",
+        "platforms": [
+          "ios",
+          "mac"
+        ],
+        "aliases": [
+          "iOS"
+        ]
+      },
+      {
+        "name": "android",
+        "cwd": "~/Desktop/my-android-app",
+        "platforms": [
+          "android"
+        ]
+      }
+    ],
+    "maxQueued": 10,
+    "agents": [
+      {
+        "name": "cc",
+        "extends": "claude",
+        "env": {
+          "CLAUDE_CONFIG_DIR": "~/.claude-accounts/default"
+        }
+      },
+      {
+        "name": "ccds",
+        "extends": "claude",
+        "cmd": "ccds",
+        "vendor": "deepseek",
+        "cap": 3,
+        "billing": "metered",
+        "tiers": {
+          "scout": []
+        }
+      }
+    ],
+    "lanes": {
+      "ask": {
+        "tier": "scout",
+        "use": [
+          "ccds",
+          "agy",
+          "claude",
+          "cc"
+        ]
+      },
+      "light": {
+        "tier": "scout",
+        "use": [
+          "ccds",
+          "claude",
+          "cc"
+        ]
+      },
+      "heavy": {
+        "tier": "core",
+        "use": [
+          "claude",
+          "cc",
+          "codex",
+          "agy"
+        ]
+      }
+    },
+    "github": {
+      "pollSec": 300,
+      "notifyGroup": ""
+    }
+  },
+  "reactions": {
+    "observe": false,
+    "cooldownSec": 240
+  },
+  "query": {
+    "web": true,
+    "roots": [
+      {
+        "name": "my-ios-app",
+        "path": "~/Desktop/my-ios-app"
+      }
+    ]
+  }
+}

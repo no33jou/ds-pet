@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>小肥鱼</title>
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#F2FAFF"/>
+      <stop offset="1" stop-color="#BFE2FF"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6CB6FF"/>
+      <stop offset="1" stop-color="#2E6BD8"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2E6BD8"/>
+      <stop offset="1" stop-color="#4C93F0"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <circle cx="256" cy="256" r="256"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <!-- water -->
+    <path d="M0 430 C 70 405, 140 455, 210 430 S 350 405, 420 430 S 512 445, 512 430 V512 H0 Z" fill="#9FD3FF" opacity="0.7"/>
+    <path d="M0 460 C 80 440, 150 480, 230 458 S 380 440, 512 462 V512 H0 Z" fill="#7FC2FF" opacity="0.6"/>
+
+    <!-- bubbles -->
+    <circle cx="436" cy="132" r="14" fill="none" stroke="#7FC2FF" stroke-width="5"/>
+    <circle cx="462" cy="96" r="8" fill="none" stroke="#7FC2FF" stroke-width="4"/>
+    <circle cx="74" cy="118" r="10" fill="none" stroke="#9FD3FF" stroke-width="4"/>
+
+    <!-- spout -->
+    <g fill="#8CCBFF">
+      <path d="M272 168 C 266 140, 270 118, 282 100 C 294 118, 298 140, 292 168 Z"/>
+      <path d="M232 118 C 232 106, 242 96, 242 96 C 242 96, 252 106, 252 118 A 10 10 0 0 1 232 118 Z"/>
+      <path d="M312 104 C 312 92, 322 82, 322 82 C 322 82, 332 92, 332 104 A 10 10 0 0 1 312 104 Z"/>
+      <path d="M268 72 C 268 63, 276 55, 276 55 C 276 55, 284 63, 284 72 A 8 8 0 0 1 268 72 Z"/>
+    </g>
+
+    <!-- tail -->
+    <path d="M150 300 C 118 268, 96 236, 70 220 C 66 250, 84 280, 112 300 C 84 320, 66 350, 72 380 C 98 362, 120 332, 150 312 Z"
+          fill="url(#tail)"/>
+
+    <!-- body -->
+    <ellipse cx="282" cy="292" rx="150" ry="128" fill="url(#body)"/>
+    <!-- belly -->
+    <path d="M168 330 C 210 392, 330 412, 412 350 C 404 384, 360 418, 282 420 C 214 420, 176 380, 168 330 Z" fill="#EAF6FF"/>
+    <!-- belly stripes -->
+    <g stroke="#C9E6FF" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M232 380 C 252 390, 272 394, 292 394"/>
+      <path d="M248 404 C 268 410, 292 412, 316 408"/>
+    </g>
+    <!-- highlight -->
+    <ellipse cx="230" cy="208" rx="46" ry="22" fill="#FFFFFF" opacity="0.35" transform="rotate(-20 230 208)"/>
+
+    <!-- fin -->
+    <path d="M232 330 C 214 350, 210 372, 222 386 C 238 372, 250 352, 252 334 Z" fill="#2E6BD8" opacity="0.85"/>
+
+    <!-- eyes -->
+    <g>
+      <ellipse cx="318" cy="268" rx="22" ry="26" fill="#1B2A4A"/>
+      <ellipse cx="390" cy="268" rx="22" ry="26" fill="#1B2A4A"/>
+      <circle cx="326" cy="258" r="8" fill="#FFFFFF"/>
+      <circle cx="398" cy="258" r="8" fill="#FFFFFF"/>
+      <circle cx="312" cy="278" r="4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="384" cy="278" r="4" fill="#FFFFFF" opacity="0.8"/>
+    </g>
+    <!-- blush -->
+    <ellipse cx="292" cy="312" rx="20" ry="11" fill="#FFA3C4" opacity="0.85"/>
+    <ellipse cx="414" cy="312" rx="18" ry="11" fill="#FFA3C4" opacity="0.85"/>
+    <!-- mouth -->
+    <path d="M342 302 Q 354 316, 366 302" fill="none" stroke="#1B2A4A" stroke-width="5" stroke-linecap="round"/>
+
+  </g>
+</svg>

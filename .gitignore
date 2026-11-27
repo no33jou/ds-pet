@@ -1,0 +1,9 @@
+node_modules/
+config/ds-pet.json
+*.log
+.DS_Store
+# Drafts and generated art; the sticker sets in use are assets/stickers and assets/stickers-animated.
+generated_images/
+assets/stickers-v*/
+assets/stickers-animated/art/
+ops/*.local.sh
